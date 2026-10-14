@@ -89,6 +89,13 @@ func standIn(t *testing.T, answer string) string {
 	return program
 }
 
+// patient is the real prober with a minute to start the stand-in and a
+// minute to see its output end, where NewProber gives ProbeTimeout and
+// probeWaitDelay. It is for the tests whose point is the answer, not the time
+// it takes: a machine that runs the whole suite at once took 9.4 seconds over
+// a subtest that starts the stand-in once, on 2026-10-14.
+var patient = processProber{timeout: time.Minute, waitDelay: time.Minute}
+
 // TestProbeStopsAProcessThatHangs runs the real prober against a child that
 // never answers: it must give up at its deadline, stop the child and say
 // ErrProbeTimeout.
@@ -107,14 +114,18 @@ func TestProbeStopsAProcessThatHangs(t *testing.T) {
 }
 
 // TestProbeReadsARealProcess takes the whole way through the prober with a
-// child that answers like PowerShell: start, read the pipe, decode, parse.
+// child that answers like PowerShell: start, read the pipe, decode, parse. It
+// is the prober sereno uses, with the time of patient.
 func TestProbeReadsARealProcess(t *testing.T) {
 	testenv.New(t)
 	profile := `/home/u/.config/powershell/Microsoft.PowerShell_profile.ps1`
 	if runtime.GOOS == "windows" {
 		profile = `C:\Users\u\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
 	}
-	prober := NewProber()
+	if got, want := NewProber(), Prober(processProber{timeout: ProbeTimeout, waitDelay: probeWaitDelay}); got != want {
+		t.Errorf("NewProber() = %+v, want %+v: sereno gets ProbeTimeout and probeWaitDelay", got, want)
+	}
+	prober := patient
 
 	result, err := prober.Probe(standIn(t, profile+"\r\nRemoteSigned\r\n"))
 	if err != nil || result.ProfilePath != profile || result.Policy != "RemoteSigned" {
@@ -168,7 +179,7 @@ func TestProbeDoesNotInheritAPolicy(t *testing.T) {
 		profile = `C:\Users\u\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
 	}
 	t.Setenv(policyPreferenceEnv, "Bypass")
-	result, err := NewProber().Probe(standIn(t, standInPolicy+profile))
+	result, err := patient.Probe(standIn(t, standInPolicy+profile))
 	if err != nil || result.ProfilePath != profile || result.Policy != "Undefined" {
 		t.Errorf("with %s=Bypass around sereno: Probe = %+v, %v; the PowerShell it starts must not see the variable", policyPreferenceEnv, result, err)
 	}
