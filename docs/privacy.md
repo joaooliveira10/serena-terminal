@@ -1,6 +1,6 @@
 # Privacy
 
-What `sereno` reads, what it writes, what it keeps, and what it never does. This describes the code as it is in version 0.1, which is not released yet.
+What `sereno` reads, what it writes, what it keeps, and what it never does. This describes the code as it is in version 0.1.0, released on 2026-10-14.
 
 ## What it never does
 

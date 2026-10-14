@@ -1,6 +1,6 @@
 # Uninstall
 
-`sereno uninstall` is the undo of `sereno apply`. This page says exactly what it removes, what it leaves, and why. The examples are the output of real runs in a test home folder, which is shown as the home of a user named `user`. Version 0.1 is not released yet. What Windows Terminal does on its side was read from its source code; the acceptance test of 2026-10-14 on the maintainer's machine looked at part of it, and the sentences say which part, and whether it was measured or is his report.
+`sereno uninstall` is the undo of `sereno apply`. This page says exactly what it removes, what it leaves, and why. The examples are the output of real runs in a test home folder, which is shown as the home of a user named `user`. The page describes version 0.1.0, released on 2026-10-14. What Windows Terminal does on its side was read from its source code; the acceptance test of 2026-10-14 on the maintainer's machine looked at part of it, and the sentences say which part, and whether it was measured or is his report.
 
 ## What it removes
 

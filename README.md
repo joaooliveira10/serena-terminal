@@ -22,19 +22,19 @@ The schemes were chosen there for the Serena profile, so these pictures show the
 
 ## Status
 
-<!-- sereno:status unreleased -->
-**Version 0.1 is not released yet.** There is no tag `v0.1.0` and no release of it. Tags of the form `v0.1.0-rc.N` are release candidates: they exist to try the release process itself, and what is built from one is not version 0.1. The release archives and the install scripts described below can so far come from a release candidate only, where one is published on the releases page as a pre-release; otherwise the program is built from a checkout of this repository.
+**Version 0.1.0 was released on 2026-10-14**, from the tag `v0.1.0`; the release is on the [releases page](https://github.com/joaooliveira10/serena-terminal/releases) of this repository. Tags of the form `v0.1.0-rc.N` are release candidates, made to try the release process itself: the pre-release `v0.1.0-rc.1` of the same day is one, and what it holds is not version 0.1.0.
 
-What has been checked so far, and what has not:
+What has been checked, and what has not:
 
 - **Run and passing** on Windows 11 with Windows PowerShell 5.1 and Git Bash: the Go tests, the behaviour tests of the PowerShell and bash session files, a run of the built program in a temporary home folder (apply, status, theme, check, export, hook lines, uninstall, with the whole folder compared before and after), and the tests of the install scripts.
 - **Run and passing** on Linux (Ubuntu under WSL): the Go tests, the bash tests, and the tests of the install script under `dash`.
-- **Run and passing in CI only** (GitHub-hosted runners: Windows Server 2025, macOS 26 on arm64, Ubuntu 24.04; this is said of run 38473863799 of the CI workflow, on 2026-10-14, which ran commit 9977e60, the commit of the acceptance test, and passed in all nine jobs): the same tests, and with them everything that is not on the maintainer's machine: PowerShell 7 (7.6.6 on Windows and Linux, 7.6.5 on macOS, with PSReadLine 2.4.5), zsh 5.9 on macOS and Linux, and bash 3.2.57 on macOS. That includes the comparison of the three prediction colours of PSReadLine in `test/shell/run.ps1`, which needs PSReadLine 2.1 or newer and so cannot run on that machine: that run was the first of it as it stands, under PowerShell 7.6.6 on Windows, and it passed there. What had changed since the runs of 2026-10-08 has run in CI too, in that run and in run 38457983362 of 2026-10-13 before it: the hook line of PowerShell, what `init.ps1` does in a console window of Windows whose background is not black and in a session without a console, when PowerShell is asked for its profile and that it is asked without the variable `PSExecutionPolicyPreference`, the starting folder of the Serena profile, when `sereno status` warns about the theme of Windows Terminal, and some sentences of apply, status and uninstall. Like every run of CI they were of temporary home folders on hosted runners: they say nothing of a real user profile. No person has seen any of these on a screen.
-- **Committed after that commit:** sentences of these documents, the three pictures in `docs/images`, and one sentence of the program with the tests that hold it: what `sereno apply` says on Windows about opening a new window of Windows Terminal, in both languages. That sentence and its tests have run on the maintainer's machine only (Windows 11, Windows PowerShell 5.1), and no apply outside a test has printed it.
+- **Run and passing in CI only** (GitHub-hosted runners: Windows Server 2025, macOS 26 on arm64, Ubuntu 24.04; this is said of run 38473863799 of the CI workflow, on 2026-10-14, which ran commit 9977e60, the commit of the acceptance test, and passed in all nine jobs): the same tests, and with them everything that is not on the maintainer's machine: PowerShell 7 (7.6.6 on Windows and Linux, 7.6.5 on macOS, with PSReadLine 2.4.5), zsh 5.9 on macOS and Linux, and bash 3.2.57 on macOS, the comparison of the three prediction colours of PSReadLine in `test/shell/run.ps1` included, which needs PSReadLine 2.1 or newer and so cannot run on that machine. Like every run of CI they were of temporary home folders on hosted runners: they say nothing of a real user profile, and no person has seen any of these on a screen. [docs/support-matrix.md](docs/support-matrix.md) lists what had changed since the runs of 2026-10-08, which ran in that run as well.
+- **Committed after that commit:** sentences of these documents, the three pictures in `docs/images`, and one sentence of the program with the tests that hold it: what `sereno apply` says on Windows about opening a new window of Windows Terminal, in both languages. That sentence and its tests have run on the maintainer's machine (Windows 11, Windows PowerShell 5.1) and in CI, in run 38636197934 of 2026-10-14, which ran commit de0e5c1 and passed in all nine jobs; no apply outside a test has printed it.
 - **First reported from a screen:** on 2026-10-08 the maintainer ran `sereno theme --paint light` in an open tab of Windows Terminal 1.24 on his machine and reported that the tab turned light; there is no picture of it. Sending the palette to an open tab is what following the system rests on.
 - **Applied to a real user profile** on 2026-10-14, in the acceptance test on the maintainer's machine (Windows 11, Windows Terminal 1.24.12741.0, Windows PowerShell 5.1), with the program built from commit 9977e60. Checked from files, hashes and his screenshots: what `sereno apply` wrote, byte for byte; a Serena tab that opened on Serena Dark in his home folder; four of the six colour schemes as Windows Terminal draws them; what `sereno theme --flavor vivid` wrote (the mode file and the fragment); the hook line in a PowerShell profile that sereno created; `sereno status`; and that after `sereno uninstall` and `install.ps1 -Uninstall` nothing differed from a snapshot taken before the test except the two files of Windows Terminal, which keep the entry Windows Terminal added and the maintainer's own settings, and his PowerShell history. The record of that test is in [docs/spec-0.1.md](docs/spec-0.1.md), under "What the owner saw on a screen".
 - **Reported by the maintainer, with no picture and no values recorded:** that the open tab followed Windows to light, and through contrast themes (which themes, and what each showed, was not written down); that the six schemes are in Windows Terminal's settings; that VS Code's terminal, a tab of the stock Windows PowerShell profile and Windows PowerShell started from the Start menu were fine with the hook line; and what Windows Terminal showed after the uninstall.
-- **Not done yet:** the four exported theme formats were not checked in their emulators.
+- **The release process, rehearsed** on 2026-10-14 with the release candidate `v0.1.0-rc.1`: the release workflow made its nine files, `sha256sum --check checksums.txt` passed for the six archives and `gh attestation verify` for all nine, and the download step of the install scripts was run against that pre-release on Windows and on Linux, not on macOS (Install says how). The record is in [docs/spec-0.1.md](docs/spec-0.1.md), under "Amendments after the release rehearsal".
+- **Not done yet:** the four exported theme formats were not checked in their emulators; the download step of `install.sh` was not run on macOS; and how Windows SmartScreen, antivirus programs and macOS Gatekeeper treat the programs, which are not signed, has not been tested.
 
 The pictures at the top of this page, in `docs/images`, are three of the screenshots of that acceptance test, cropped to the tab.
 
@@ -105,7 +105,7 @@ Placing the program changes nothing on the machine: sereno writes only when you 
 
 ### From source
 
-This works today. It needs Go 1.24 or newer. In a checkout of this repository:
+It needs Go 1.24 or newer. In a checkout of this repository:
 
 ```sh
 go build ./cmd/sereno
@@ -115,7 +115,7 @@ That leaves `sereno` (`sereno.exe` on Windows) in the current folder. Run it by 
 
 ### With `go install`
 
-Available once the tag `v0.1.0` exists:
+This too needs Go 1.24 or newer:
 
 ```sh
 go install github.com/joaooliveira10/serena-terminal/cmd/sereno@v0.1.0
@@ -125,7 +125,7 @@ A program installed this way reports its version as `dev`: the tag is stamped on
 
 ### From a release archive
 
-Available once the first release exists. A release has one archive per system, named `sereno_<version>_<os>_<arch>.zip` for Windows and `.tar.gz` for macOS (`darwin`) and Linux, for `amd64` and `arm64`. Each holds the program, `LICENSE` and `README.md`. `checksums.txt` lists the SHA-256 of the six archives: compare it with what `Get-FileHash` (Windows), `sha256sum` (Linux) or `shasum -a 256` (macOS) prints for your download. The release also carries an attestation of where the files were built, which the GitHub command line checks:
+A release, on the [releases page](https://github.com/joaooliveira10/serena-terminal/releases), has one archive per system, named `sereno_<version>_<os>_<arch>.zip` for Windows and `.tar.gz` for macOS (`darwin`) and Linux, for `amd64` and `arm64`. Each holds the program, `LICENSE` and `README.md`. `checksums.txt` lists the SHA-256 of the six archives: compare it with what `Get-FileHash` (Windows), `sha256sum` (Linux) or `shasum -a 256` (macOS) prints for your download. The release also carries an attestation of where the files were built, which the GitHub command line checks:
 
 ```sh
 gh attestation verify sereno_v0.1.0_linux_amd64.tar.gz --repo joaooliveira10/serena-terminal
@@ -135,7 +135,7 @@ The programs are not signed. How Windows SmartScreen, antivirus programs or macO
 
 ### With the install script of a release
 
-Available once the first release exists. Each release has its own `install.ps1` (Windows) and `install.sh` (macOS, Linux). A script downloads the archive of its own release for your processor, compares the SHA-256 with the value written into the script when the release was built, stops if they differ, and places only the program in the `bin` folder of sereno's own folder. It does not change `PATH` or any other setting and does not start the program. Download the script, read it, then run it:
+Each release has its own `install.ps1` (Windows) and `install.sh` (macOS, Linux). A script downloads the archive of its own release for your processor, compares the SHA-256 with the value written into the script when the release was built, stops if they differ, and places only the program in the `bin` folder of sereno's own folder. It does not change `PATH` or any other setting and does not start the program. Download the script, read it, then run it:
 
 ```powershell
 Invoke-WebRequest -UseBasicParsing -Uri https://github.com/joaooliveira10/serena-terminal/releases/download/v0.1.0/install.ps1 -OutFile install.ps1
@@ -147,7 +147,7 @@ curl --fail --location --output install.sh https://github.com/joaooliveira10/ser
 sh install.sh
 ```
 
-The script prints the full path of the program and the next command. Because `PATH` is not changed, you call the program by that path until you have applied it: after `sereno apply`, a session that loads sereno's files has a `sereno` command of its own. `install.ps1 -Uninstall` and `sh install.sh --uninstall` remove the program again (run `sereno uninstall` first). On a machine without a network, download the archive elsewhere, put it in a folder and name that folder in the variable `SERENO_INSTALL_FROM`: the script then takes the archive from there, and compares the checksum all the same. The download step of the scripts has not been run against a real release yet, because there is none; everything else in them is tested against a local folder.
+The script prints the full path of the program and the next command. Because `PATH` is not changed, you call the program by that path until you have applied it: after `sereno apply`, a session that loads sereno's files has a `sereno` command of its own. `install.ps1 -Uninstall` and `sh install.sh --uninstall` remove the program again (run `sereno uninstall` first). On a machine without a network, download the archive elsewhere, put it in a folder and name that folder in the variable `SERENO_INSTALL_FROM`: the script then takes the archive from there, and compares the checksum all the same. On 2026-10-14 the download step was run against the release candidate `v0.1.0-rc.1`, with the scripts of that pre-release: `install.ps1` under Windows PowerShell 5.1 on Windows 11, and `install.sh` on Linux, in Ubuntu under WSL. Each, with sereno's folder inside a temporary folder, downloaded the archive for amd64 from the release, said that its SHA-256 is the one of the release, placed the program, whose `sereno version` printed the tag, and removed it again. On macOS the download step has not been run. Everything else in the scripts is tested against a local folder.
 
 ## Commands
 

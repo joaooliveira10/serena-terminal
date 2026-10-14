@@ -12,7 +12,7 @@ This is a one-person project. Reports are read and answered, but there is no pro
 
 ## Supported versions
 
-No version has been released yet. Once there are releases, fixes go into the newest release only.
+Version 0.1.0, released on 2026-10-14, is the first release. Fixes go into the newest release only.
 
 ## What sereno can do on your machine
 

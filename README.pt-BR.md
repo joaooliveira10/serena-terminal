@@ -22,19 +22,19 @@ Os esquemas foram escolhidos ali para o perfil Serena, então as imagens mostram
 
 ## Situação
 
-<!-- sereno:status unreleased -->
-**A versão 0.1 ainda não foi lançada.** Não existe a tag `v0.1.0` nem release dela. As tags da forma `v0.1.0-rc.N` são candidatas a release: existem para ensaiar o próprio processo de release, e o que se compila a partir de uma delas não é a versão 0.1. Os arquivos de release e os scripts de instalação descritos abaixo só podem vir, por enquanto, de uma candidata, quando houver uma publicada na página de releases como pré-lançamento; fora isso, o programa é compilado a partir de uma cópia deste repositório.
+**A versão 0.1.0 foi lançada em 2026-10-14**, a partir da tag `v0.1.0`; a release está na [página de releases](https://github.com/joaooliveira10/serena-terminal/releases) deste repositório. As tags da forma `v0.1.0-rc.N` são candidatas a release, feitas para ensaiar o próprio processo de release: o pré-lançamento `v0.1.0-rc.1`, do mesmo dia, é uma delas, e o que ele traz não é a versão 0.1.0.
 
 O que já foi conferido, e o que não foi:
 
 - **Rodou e passou** no Windows 11 com Windows PowerShell 5.1 e Git Bash: os testes em Go, os testes de comportamento dos arquivos de sessão do PowerShell e do bash, uma execução do programa compilado numa pasta pessoal temporária (apply, status, theme, check, export, linhas de hook, uninstall, com a pasta inteira comparada antes e depois) e os testes dos scripts de instalação.
 - **Rodou e passou** no Linux (Ubuntu no WSL): os testes em Go, os testes do bash e os testes do script de instalação no `dash`.
-- **Rodou e passou só no CI** (runners hospedados pelo GitHub: Windows Server 2025, macOS 26 em arm64, Ubuntu 24.04; isso vale para a execução 38473863799 do workflow de CI, em 2026-10-14, que rodou o commit 9977e60, o commit do teste de aceitação, e passou nos nove jobs): os mesmos testes e, com eles, tudo o que não existe na máquina do mantenedor: o PowerShell 7 (7.6.6 no Windows e no Linux, 7.6.5 no macOS, com PSReadLine 2.4.5), o zsh 5.9 no macOS e no Linux e o bash 3.2.57 no macOS. Isso inclui a comparação das três cores do texto preditivo do PSReadLine no `test/shell/run.ps1`, que precisa do PSReadLine 2.1 ou mais novo e por isso não roda naquela máquina: essa foi a primeira execução dela na forma atual, no PowerShell 7.6.6 no Windows, e ela passou ali. O que tinha mudado desde as execuções de 2026-10-08 também rodou no CI, nessa execução e antes dela na execução 38457983362, de 2026-10-13: a linha de hook do PowerShell, o que o `init.ps1` faz numa janela de console do Windows cujo fundo não é preto e numa sessão sem console, quando o PowerShell é consultado sobre o perfil dele, e que ele é consultado sem a variável `PSExecutionPolicyPreference`, a pasta inicial do perfil Serena, quando o `sereno status` avisa sobre o tema do Windows Terminal, e algumas frases do apply, do status e do uninstall. Como toda execução do CI, elas foram de pastas pessoais temporárias em runners hospedados: não dizem nada sobre um perfil de usuário de verdade. Ninguém viu nada disso numa tela.
-- **Entrou depois desse commit:** frases destes documentos, as três imagens em `docs/images` e uma frase do programa, com os testes que a seguram: o que o `sereno apply` diz no Windows sobre abrir uma janela nova do Windows Terminal, nas duas línguas. Essa frase e os testes dela rodaram só na máquina do mantenedor (Windows 11, Windows PowerShell 5.1), e nenhum apply fora de um teste a mostrou.
+- **Rodou e passou só no CI** (runners hospedados pelo GitHub: Windows Server 2025, macOS 26 em arm64, Ubuntu 24.04; isso vale para a execução 38473863799 do workflow de CI, em 2026-10-14, que rodou o commit 9977e60, o commit do teste de aceitação, e passou nos nove jobs): os mesmos testes e, com eles, tudo o que não existe na máquina do mantenedor: o PowerShell 7 (7.6.6 no Windows e no Linux, 7.6.5 no macOS, com PSReadLine 2.4.5), o zsh 5.9 no macOS e no Linux e o bash 3.2.57 no macOS, incluída a comparação das três cores do texto preditivo do PSReadLine no `test/shell/run.ps1`, que precisa do PSReadLine 2.1 ou mais novo e por isso não roda naquela máquina. Como toda execução do CI, elas foram de pastas pessoais temporárias em runners hospedados: não dizem nada sobre um perfil de usuário de verdade, e ninguém viu nada disso numa tela. O [docs/support-matrix.md](docs/support-matrix.md) lista o que tinha mudado desde as execuções de 2026-10-08, que também rodou nessa execução.
+- **Entrou depois desse commit:** frases destes documentos, as três imagens em `docs/images` e uma frase do programa, com os testes que a seguram: o que o `sereno apply` diz no Windows sobre abrir uma janela nova do Windows Terminal, nas duas línguas. Essa frase e os testes dela rodaram na máquina do mantenedor (Windows 11, Windows PowerShell 5.1) e no CI, na execução 38636197934, de 2026-10-14, que rodou o commit de0e5c1 e passou nos nove jobs; nenhum apply fora de um teste a mostrou.
 - **Primeiro relato de uma tela:** em 2026-10-08 o mantenedor rodou `sereno theme --paint light` numa aba aberta do Windows Terminal 1.24, na máquina dele, e relatou que a aba ficou clara; não há imagem disso. Enviar a paleta a uma aba aberta é aquilo em que seguir o sistema se apoia.
 - **Aplicado a um perfil de usuário de verdade** em 2026-10-14, no teste de aceitação na máquina do mantenedor (Windows 11, Windows Terminal 1.24.12741.0, Windows PowerShell 5.1), com o programa compilado a partir do commit 9977e60. Conferido em arquivos, hashes e capturas de tela dele: o que o `sereno apply` gravou, byte a byte; uma aba Serena que abriu em Serena Dark na pasta pessoal dele; quatro dos seis esquemas de cores como o Windows Terminal os desenha; o que o `sereno theme --flavor vivid` gravou (o arquivo de modo e o fragmento); a linha de hook num perfil do PowerShell que o sereno criou; o `sereno status`; e que, depois do `sereno uninstall` e do `install.ps1 -Uninstall`, nada diferia de uma fotografia tirada antes do teste, a não ser os dois arquivos do Windows Terminal, que guardam a entrada que o próprio Windows Terminal acrescentou e as configurações do próprio mantenedor, e o histórico do PowerShell dele. O registro desse teste está no [docs/spec-0.1.md](docs/spec-0.1.md), em "What the owner saw on a screen".
 - **Relatado pelo mantenedor, sem imagem e sem valores anotados:** que a aba aberta acompanhou o Windows para o claro, e pelos temas de contraste (quais temas, e o que cada um mostrou, não foi anotado); que os seis esquemas estão nas configurações do Windows Terminal; que o terminal do VS Code, uma aba do perfil padrão do Windows PowerShell e o Windows PowerShell aberto pelo menu Iniciar ficaram bem com a linha de hook; e o que o Windows Terminal mostrou depois do uninstall.
-- **Ainda não foi feito:** os quatro formatos de tema exportados não foram conferidos nos emuladores.
+- **O processo de release, ensaiado** em 2026-10-14 com a candidata `v0.1.0-rc.1`: o workflow de release gerou os nove arquivos dela, o `sha256sum --check checksums.txt` passou para os seis arquivos compactados e o `gh attestation verify` para os nove, e a etapa de download dos scripts de instalação rodou contra esse pré-lançamento no Windows e no Linux, não no macOS (a Instalação diz como). O registro está no [docs/spec-0.1.md](docs/spec-0.1.md), em "Amendments after the release rehearsal".
+- **Ainda não foi feito:** os quatro formatos de tema exportados não foram conferidos nos emuladores; a etapa de download do `install.sh` não rodou no macOS; e não foi testado como o Windows SmartScreen, os antivírus e o Gatekeeper do macOS lidam com os programas, que não são assinados.
 
 As imagens do começo desta página, em `docs/images`, são três das capturas de tela desse teste de aceitação, recortadas na aba.
 
@@ -105,7 +105,7 @@ Colocar o programa na máquina não altera nada: o sereno só grava quando você
 
 ### A partir do código-fonte
 
-Isto funciona hoje. É preciso ter o Go 1.24 ou mais novo. Numa cópia deste repositório:
+É preciso ter o Go 1.24 ou mais novo. Numa cópia deste repositório:
 
 ```sh
 go build ./cmd/sereno
@@ -115,7 +115,7 @@ O resultado é o `sereno` (`sereno.exe` no Windows) na pasta atual. Rode-o pelo 
 
 ### Com `go install`
 
-Disponível quando a tag `v0.1.0` existir:
+Também é preciso ter o Go 1.24 ou mais novo:
 
 ```sh
 go install github.com/joaooliveira10/serena-terminal/cmd/sereno@v0.1.0
@@ -125,7 +125,7 @@ Um programa instalado assim informa a versão como `dev`: a tag só é gravada n
 
 ### A partir de um arquivo de release
 
-Disponível quando a primeira release existir. Uma release tem um arquivo compactado por sistema, com o nome `sereno_<version>_<os>_<arch>.zip` para Windows e `.tar.gz` para macOS (`darwin`) e Linux, para `amd64` e `arm64`. Cada um contém o programa, o `LICENSE` e o `README.md`. O `checksums.txt` traz o SHA-256 dos seis arquivos: compare com o que o `Get-FileHash` (Windows), o `sha256sum` (Linux) ou o `shasum -a 256` (macOS) mostram para o arquivo que você baixou. A release também traz um atestado de onde os arquivos foram compilados, que a linha de comando do GitHub confere:
+Uma release, na [página de releases](https://github.com/joaooliveira10/serena-terminal/releases), tem um arquivo compactado por sistema, com o nome `sereno_<version>_<os>_<arch>.zip` para Windows e `.tar.gz` para macOS (`darwin`) e Linux, para `amd64` e `arm64`. Cada um contém o programa, o `LICENSE` e o `README.md`. O `checksums.txt` traz o SHA-256 dos seis arquivos: compare com o que o `Get-FileHash` (Windows), o `sha256sum` (Linux) ou o `shasum -a 256` (macOS) mostram para o arquivo que você baixou. A release também traz um atestado de onde os arquivos foram compilados, que a linha de comando do GitHub confere:
 
 ```sh
 gh attestation verify sereno_v0.1.0_linux_amd64.tar.gz --repo joaooliveira10/serena-terminal
@@ -135,7 +135,7 @@ Os programas não são assinados. Não foi testado como o Windows SmartScreen, o
 
 ### Com o script de instalação de uma release
 
-Disponível quando a primeira release existir. Cada release tem o seu `install.ps1` (Windows) e o seu `install.sh` (macOS, Linux). O script baixa o arquivo da própria release para o seu processador, compara o SHA-256 com o valor que foi escrito no script quando a release foi compilada, para se os dois forem diferentes e coloca apenas o programa na pasta `bin` da pasta do sereno. Ele não mexe no `PATH` nem em nenhuma outra configuração e não inicia o programa. Baixe o script, leia e só então rode:
+Cada release tem o seu `install.ps1` (Windows) e o seu `install.sh` (macOS, Linux). O script baixa o arquivo da própria release para o seu processador, compara o SHA-256 com o valor que foi escrito no script quando a release foi compilada, para se os dois forem diferentes e coloca apenas o programa na pasta `bin` da pasta do sereno. Ele não mexe no `PATH` nem em nenhuma outra configuração e não inicia o programa. Baixe o script, leia e só então rode:
 
 ```powershell
 Invoke-WebRequest -UseBasicParsing -Uri https://github.com/joaooliveira10/serena-terminal/releases/download/v0.1.0/install.ps1 -OutFile install.ps1
@@ -147,7 +147,7 @@ curl --fail --location --output install.sh https://github.com/joaooliveira10/ser
 sh install.sh
 ```
 
-O script mostra o caminho completo do programa e o próximo comando. Como o `PATH` não é alterado, você chama o programa por esse caminho até aplicá-lo: depois do `sereno apply`, uma sessão que carrega os arquivos do sereno passa a ter um comando `sereno` próprio. `install.ps1 -Uninstall` e `sh install.sh --uninstall` removem o programa (rode `sereno uninstall` antes). Numa máquina sem rede, baixe o arquivo em outro lugar, coloque-o numa pasta e indique essa pasta na variável `SERENO_INSTALL_FROM`: o script pega o arquivo dali e compara o checksum do mesmo jeito. A etapa de download dos scripts ainda não rodou contra uma release de verdade, porque não existe nenhuma; todo o resto deles é testado contra uma pasta local.
+O script mostra o caminho completo do programa e o próximo comando. Como o `PATH` não é alterado, você chama o programa por esse caminho até aplicá-lo: depois do `sereno apply`, uma sessão que carrega os arquivos do sereno passa a ter um comando `sereno` próprio. `install.ps1 -Uninstall` e `sh install.sh --uninstall` removem o programa (rode `sereno uninstall` antes). Numa máquina sem rede, baixe o arquivo em outro lugar, coloque-o numa pasta e indique essa pasta na variável `SERENO_INSTALL_FROM`: o script pega o arquivo dali e compara o checksum do mesmo jeito. Em 2026-10-14 a etapa de download rodou contra a candidata `v0.1.0-rc.1`, com os scripts desse pré-lançamento: o `install.ps1` no Windows PowerShell 5.1, no Windows 11, e o `install.sh` no Linux, no Ubuntu do WSL. Cada um, com a pasta do sereno dentro de uma pasta temporária, baixou da release o arquivo para amd64, disse que o SHA-256 dele é o da release, colocou o programa, cujo `sereno version` mostrou a tag, e o removeu de novo. No macOS a etapa de download ainda não rodou. Todo o resto dos scripts é testado contra uma pasta local.
 
 ## Comandos
 
