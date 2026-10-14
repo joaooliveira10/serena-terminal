@@ -8,6 +8,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/joaooliveira10/serena-terminal/internal/engine"
 	"github.com/joaooliveira10/serena-terminal/internal/i18n"
@@ -309,9 +310,14 @@ func TestResolvePowerShellOnWindows(t *testing.T) {
 		// handed a program that is there and would answer, as the real
 		// prober shows: the stand-in process of this package, with another
 		// profile and a policy that refuses. Had it been started, the answer
-		// would be that one.
+		// would be that one. The real prober is given a minute to start it
+		// and a minute to see its output end, where NewProber gives 15 and
+		// 5 seconds: what is checked is the answer, and a machine that runs
+		// the whole suite at once took 9.4 seconds over this subtest on
+		// 2026-10-14.
 		program := standIn(t, profile+"\r\nRestricted\r\n")
-		if started, err := NewProber().Probe(program); err != nil || started != (ProbeResult{ProfilePath: profile, Policy: "Restricted"}) {
+		patient := processProber{timeout: time.Minute, waitDelay: time.Minute}
+		if started, err := patient.Probe(program); err != nil || started != (ProbeResult{ProfilePath: profile, Policy: "Restricted"}) {
 			t.Fatalf("the stand-in process does not answer when it is started: %+v, %v", started, err)
 		}
 		result, err := Recorded(recorded).Probe(program)

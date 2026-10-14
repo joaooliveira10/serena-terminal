@@ -96,7 +96,7 @@ func TestProbeStopsAProcessThatHangs(t *testing.T) {
 	testenv.New(t)
 	program := standIn(t, "hang")
 	start := time.Now()
-	_, err := processProber{timeout: 300 * time.Millisecond}.Probe(program)
+	_, err := processProber{timeout: 300 * time.Millisecond, waitDelay: probeWaitDelay}.Probe(program)
 	elapsed := time.Since(start)
 	if !errors.Is(err, ErrProbeTimeout) {
 		t.Errorf("Probe = %v, want ErrProbeTimeout", err)
@@ -125,6 +125,33 @@ func TestProbeReadsARealProcess(t *testing.T) {
 	}
 	if _, err := prober.Probe(filepath.Join(testenv.TempDir(t), "no-such-program")); err == nil || errors.Is(err, ErrProbeTimeout) || errors.Is(err, ErrNoProfilePath) {
 		t.Errorf("a program that does not exist: Probe = %v", err)
+	}
+}
+
+// TestProbeTakesAnAnswerWhoseOutputStaysOpen: PowerShell answered and ended
+// with exit status 0, and its output was not seen to end within waitDelay
+// after that, because a process it left behind holds it open or because a
+// busy machine let the reader run late. What PowerShell wrote is the answer;
+// the probe failed with exec.ErrWaitDelay instead until 2026-10-14. The
+// stand-in leaves a holder that keeps the output open for as long as the
+// probe waits for its end, so the probe gets back only through that wait,
+// whatever the load: without it, it would wait for the holder's minute and
+// run into its deadline.
+func TestProbeTakesAnAnswerWhoseOutputStaysOpen(t *testing.T) {
+	testenv.New(t)
+	profile := `/home/u/.config/powershell/Microsoft.PowerShell_profile.ps1`
+	if runtime.GOOS == "windows" {
+		profile = `C:\Users\u\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
+	}
+	prober := processProber{timeout: 30 * time.Second, waitDelay: 200 * time.Millisecond}
+	result, err := prober.Probe(standIn(t, standInLeaves+profile+"\r\nRemoteSigned\r\n"))
+	if err != nil || result != (ProbeResult{ProfilePath: profile, Policy: "RemoteSigned"}) {
+		t.Errorf("Probe = %+v, %v; want the answer the stand-in gave before it ended", result, err)
+	}
+	// What was read is parsed like any answer: one that ends before its
+	// policy is not taken.
+	if _, err := prober.Probe(standIn(t, standInLeaves+profile+"\r\n")); err == nil || errors.Is(err, ErrProbeTimeout) || errors.Is(err, ErrNoProfilePath) {
+		t.Errorf("a stand-in that printed the profile path only: Probe = %v, want the error of ParseProbe", err)
 	}
 }
 
